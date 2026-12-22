@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Premium Algorithm Visualizer - Interactive tool for learning searching and sorting algorithms.">
+    <title>AlgoViz Pro | Interactive Algorithm Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body data-theme="dark">
+    <div class="app-shell">
+        <!-- Background Elements -->
+        <div class="glow-system">
+            <div class="glow-orb orb-primary"></div>
+            <div class="glow-orb orb-secondary"></div>
+            <div class="glow-orb orb-tertiary"></div>
+        </div>
+
+        <header class="navbar">
+            <div class="nav-left">
+                <div class="brand">
+                    <div class="brand-logo">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                            <path d="M2 17l10 5 10-5" />
+                            <path d="M2 12l10 5 10-5" />
+                        </svg>
+                    </div>
+                    <span class="brand-name">AlgoViz <span class="accent-text">Pro</span></span>
+                </div>
+                <nav class="nav-links">
+                    <button class="nav-btn active" data-view="visualizer">Visualizer</button>
+                    <button class="nav-btn" data-view="learn">Learn</button>
+                </nav>
+            </div>
+            <div class="nav-right">
+                <div class="theme-switch-wrapper">
+                    <button class="theme-switch" id="themeToggle" aria-label="Toggle Theme">
+                        <div class="switch-track">
+                            <div class="switch-ball">
+                                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <circle cx="12" cy="12" r="5" />
+                                    <path
+                                        d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                                </svg>
+                                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+                                </svg>
+                            </div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="content-grid" id="visualizerView">
+            <!-- Side Panel: Controls & Selection -->
+            <aside class="side-panel">
+                <section class="panel-section glass-card">
+                    <div class="section-header">
+                        <h3>Workspace</h3>
+                        <span class="badge">Live</span>
+                    </div>
+
+                    <div class="control-container">
+                        <div class="input-stack">
+                            <label>Array Generation</label>
+                            <div class="input-row">
+                                <input type="number" id="arraySizeInput" placeholder="Size (5-50)" min="5" max="50"
+                                    value="15">
+                                <button class="btn btn-secondary" id="generateBtn">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path
+                                            d="M23 4v6h-6M1 20v-6h6M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15" />
+                                    </svg>
+                                    Random
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="input-stack">
+                            <label>Manage Elements</label>
+                            <div class="input-row">
+                                <input type="number" id="valueInput" placeholder="Value (0-99)" min="0" max="99">
+                                <button class="btn btn-primary" id="addBtn">Add</button>
+                            </div>
+                            <div class="input-row">
+                                <input type="number" id="deleteIdx" placeholder="Index to delete">
+                                <button class="btn btn-danger" id="deleteBtn">Delete</button>
+                            </div>
+                        </div>
+
+                        <div class="btn-grid">
+                            <button class="btn btn-secondary" id="shuffleBtn">Shuffle</button>
+                            <button class="btn btn-danger-outline" id="clearBtn">Clear All</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="panel-section glass-card">
+                    <div class="section-header">
+                        <h3>Algorithm</h3>
+                    </div>
+                    <div class="category-tabs">
+                        <button class="cat-tab active" data-category="search">Search</button>
+                        <button class="cat-tab" data-category="sort">Sort</button>
+                    </div>
+
+                    <div class="algo-selector-container">
+                        <div class="algo-list" id="searchList">
+                            <button class="algo-item active" data-algo="linear">
+                                <span class="algo-tag">O(n)</span>
+                                <span class="algo-title">Linear Search</span>
+                            </button>
+                            <button class="algo-item" data-algo="binary">
+                                <span class="algo-tag">O(log n)</span>
+                                <span class="algo-title">Binary Search</span>
+                            </button>
+                            <button class="algo-item" data-algo="jump">
+                                <span class="algo-tag">O(√n)</span>
+                                <span class="algo-title">Jump Search</span>
+                            </button>
+                            <button class="algo-item" data-algo="exponential">
+                                <span class="algo-tag">O(log n)</span>
+                                <span class="algo-title">Exponential</span>
+                            </button>
+                            <button class="algo-item" data-algo="interpolation">
+                                <span class="algo-tag">O(log log n)</span>
+                                <span class="algo-title">Interpolation</span>
+                            </button>
+                        </div>
+                        <div class="algo-list hidden" id="sortList">
+                            <button class="algo-item" data-algo="bubble">
+                                <span class="algo-tag">O(n²)</span>
+                                <span class="algo-title">Bubble Sort</span>
+                            </button>
+                            <button class="algo-item" data-algo="selection">
+                                <span class="algo-tag">O(n²)</span>
+                                <span class="algo-title">Selection Sort</span>
+                            </button>
+                            <button class="algo-item" data-algo="insertion">
+                                <span class="algo-tag">O(n²)</span>
+                                <span class="algo-title">Insertion Sort</span>
+                            </button>
+                            <button class="algo-item" data-algo="quick">
+                                <span class="algo-tag">O(n log n)</span>
+                                <span class="algo-title">Quick Sort</span>
+                            </button>
+                            <button class="algo-item" data-algo="merge">
+                                <span class="algo-tag">O(n log n)</span>
+                                <span class="algo-title">Merge Sort</span>
+                            </button>
+                            <button class="algo-item" data-algo="heap">
+                                <span class="algo-tag">O(n log n)</span>
+                                <span class="algo-title">Heap Sort</span>
+                            </button>
+                            <button class="algo-item" data-algo="shell">
+                                <span class="algo-tag">O(n log n)</span>
+                                <span class="algo-title">Shell Sort</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="search-input-box" id="searchBox">
+                        <label>Target Value</label>
+                        <input type="number" id="targetInput" placeholder="Enter target">
+                    </div>
+
+                    <div class="speed-control">
+                        <div class="label-row">
+                            <label>Speed</label>
+                            <span id="speedVal">5x</span>
+                        </div>
+                        <input type="range" id="speedSlider" min="1" max="10" value="5">
+                    </div>
+
+                    <button class="btn btn-gradient start-btn" id="startBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
+                        Run Algorithm
+                    </button>
+                </section>
+            </aside>
+
+            <!-- Main Stage: Visualization -->
+            <section class="main-stage">
+                <div class="stage-header glass-card">
+                    <div class="stage-info">
+                        <h2 id="currentAlgoName">Linear Search</h2>
+                        <p id="currentAlgoDesc">Sequentially checks each element in the array.</p>
+                    </div>
+                    <div class="stage-stats">
+                        <div class="mini-stat">
+                            <span class="label">Comparisons</span>
+                            <span class="value" id="compCount">0</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="label">Swaps</span>
+                            <span class="value" id="swapCount">0</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="label">Time</span>
+                            <span class="value" id="timeCount">0.0s</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="visual-container glass-card" id="arrayContainer">
+                    <div class="empty-state">
+                        <p>Generate an array to begin</p>
+                    </div>
+                </div>
+
+                <div class="stage-footer">
+                    <div class="legend">
+                        <div class="legend-item"><span class="dot default"></span> Default</div>
+                        <div class="legend-item"><span class="dot active"></span> Comparing</div>
+                        <div class="legend-item"><span class="dot success"></span> Found</div>
+                        <div class="legend-item"><span class="dot sorted"></span> Sorted</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Panel: Code & Insight -->
+            <aside class="insight-panel">
+                <section class="panel-section glass-card code-section">
+                    <div class="section-header">
+                        <h3>Implementation</h3>
+                    </div>
+                    <div class="code-wrapper">
+                        <pre><code id="codeDisplay"></code></pre>
+                    </div>
+                </section>
+
+                <section class="panel-section glass-card log-section">
+                    <div class="section-header">
+                        <h3>Activity Log</h3>
+                        <button class="btn-text" id="clearLog">Clear</button>
+                    </div>
+                    <div class="log-entries" id="logContainer">
+                        <div class="log-item info">Welcome to AlgoViz Pro</div>
+                    </div>
+                </section>
+            </aside>
+        </main>
+
+        <section class="learn-view hidden" id="learnView">
+            <!-- Learn content will be populated here -->
+        </section>
+
+        <!-- Notification Toast System -->
+        <div class="toast-stack" id="toastContainer"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
